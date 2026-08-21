@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Solid Warm Botanical / Telehealth Gradient Background -->
+    <path
+        android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="12"
+                android:startY="12"
+                android:endX="96"
+                android:endY="96"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#1A4D3B" />
+                <item android:offset="0.55" android:color="#235A46" />
+                <item android:offset="1.0" android:color="#2C6E55" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soft Warm Ambient Sunbeam / Halo -->
+    <path
+        android:pathData="M54,16 A38,38 0 1,0 54,92 A38,38 0 1,0 54,16"
+        android:fillColor="#15FFFFFF" />
+    <path
+        android:pathData="M54,24 A30,30 0 1,0 54,84 A30,30 0 1,0 54,24"
+        android:fillColor="#10FFFFFF" />
+</vector>

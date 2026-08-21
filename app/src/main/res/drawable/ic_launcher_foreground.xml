@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Safe Zone centered at (54,54) within 66dp radius: 21 to 87 -->
+
+    <!-- Crisp Rounded Shield / Card Backdrop -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,30 C32,30 28,34 28,40 L28,68 C28,74 32,78 38,78 L70,78 C76,78 80,74 80,68 L80,40 C80,34 76,30 70,30 Z" />
+
+    <!-- Welcoming Caring Heart Contour in Soft Terracotta -->
+    <path
+        android:fillColor="#FBE9E4"
+        android:pathData="M54,73 C54,73 34,60 34,44 C34,36.5 40,32 46.5,32 C50.5,32 53,34.5 54,36 C55,34.5 57.5,32 61.5,32 C68,32 74,36.5 74,44 C74,60 54,73 54,73 Z" />
+
+    <!-- Modern Rounded Telehealth Cross (DoctorAnywhere / RapiDr style) -->
+    <!-- Vertical Bar (Calm Forest Green) -->
+    <path
+        android:fillColor="#235A46"
+        android:pathData="M50,40 C50,37.8 51.8,36 54,36 C56.2,36 58,37.8 58,40 L58,64 C58,66.2 56.2,68 54,68 C51.8,68 50,66.2 50,64 Z" />
+
+    <!-- Horizontal Bar (Warm Terracotta Coral) -->
+    <path
+        android:fillColor="#D86A3E"
+        android:pathData="M42,48 C39.8,48 38,49.8 38,52 C38,54.2 39.8,56 42,56 L66,56 C68.2,56 70,54.2 70,52 C70,49.8 68.2,48 66,48 Z" />
+
+    <!-- Welcoming Caring Dot / Vitality Spark (Golden Amber) -->
+    <path
+        android:fillColor="#EBB036"
+        android:pathData="M64,36 A4,4 0 1,0 64,44 A4,4 0 1,0 64,36" />
+</vector>

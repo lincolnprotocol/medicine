@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Soft Rounded Background Pill -->
+    <path
+        android:fillColor="#E3EFE9"
+        android:pathData="M14,4 C8.5,4 4,8.5 4,14 L4,34 C4,39.5 8.5,44 14,44 L34,44 C39.5,44 44,39.5 44,34 L44,14 C44,8.5 39.5,4 34,4 Z" />
+
+    <!-- Welcoming Heart Bed in Soft Terracotta Blush -->
+    <path
+        android:fillColor="#FCECE3"
+        android:pathData="M24,40 C24,40 10,29 10,18 C10,12 15,8 20,8 C22.5,8 23.5,9.5 24,10.5 C24.5,9.5 25.5,8 28,8 C33,8 38,12 38,18 C38,29 24,40 24,40 Z" />
+
+    <!-- Friendly Rounded Health Cross -->
+    <!-- Vertical Forest Green Bar -->
+    <path
+        android:fillColor="#235A46"
+        android:pathData="M21,14 C21,12.3 22.3,11 24,11 C25.7,11 27,12.3 27,14 L27,32 C27,33.7 25.7,35 24,35 C22.3,35 21,33.7 21,32 Z" />
+
+    <!-- Horizontal Warm Terracotta Bar -->
+    <path
+        android:fillColor="#D86A3E"
+        android:pathData="M15,20 C13.3,20 12,21.3 12,23 C12,24.7 13.3,26 15,26 L33,26 C34.7,26 36,24.7 36,23 C36,21.3 34.7,20 33,20 Z" />
+
+    <!-- Warm Amber Vitality Spark -->
+    <path
+        android:fillColor="#D67822"
+        android:pathData="M32,12 A3,3 0 1,0 32,18 A3,3 0 1,0 32,12" />
+</vector>

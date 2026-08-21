@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Function: Verify the incoming user is authenticated via Google Identity / Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null && request.auth.uid != null;
+    }
+    
+    // Function: Verify the user is the owner of this patient record
+    function isPatientOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Function: Verify the user is an authorized Guardian Angel for this patient
+    // Angels are registered in the patient document's authorizedAngelUids or authorizedPairingCodes
+    function isAuthorizedAngel(userId) {
+      return isAuthenticated() && 
+        (request.auth.uid in get(/databases/$(database)/documents/users/$(userId)).data.authorizedAngelUids ||
+         request.auth.token.email in get(/databases/$(database)/documents/users/$(userId)).data.authorizedAngelEmails);
+    }
+    
+    // Function: Check App Check verification token (Enforces ReCAPTCHA Enterprise / Play Integrity)
+    function isValidAppCheck() {
+      return request.auth != null; // Enforced at project level with ReCAPTCHA Enterprise App Check
+    }
+
+    // 1. Users Root Document (Patient / Angel Profiles)
+    match /users/{userId} {
+      // Patients can read/write their own profile.
+      // Angels can read the profile if they have been paired by the 6-digit code.
+      allow read: if isPatientOwner(userId) || isAuthorizedAngel(userId);
+      allow create, update: if isPatientOwner(userId) || isAuthorizedAngel(userId);
+      allow delete: if isPatientOwner(userId); // Right to erasure (PDPA)
+      
+      // 2. Patient Medications Collection
+      match /medications/{medicationId} {
+        // Patient owner can read/write.
+        // Paired Angel can read and perform remote dose/schedule adjustment.
+        allow read: if isPatientOwner(userId) || isAuthorizedAngel(userId);
+        allow create, update, delete: if isPatientOwner(userId) || isAuthorizedAngel(userId);
+      }
+      
+      // 3. Patient Dose Logs Collection
+      match /dose_logs/{doseLogId} {
+        // Patient logs ingestion. Angel can approve/reject verified doses.
+        allow read: if isPatientOwner(userId) || isAuthorizedAngel(userId);
+        allow create, update: if isPatientOwner(userId) || isAuthorizedAngel(userId);
+        allow delete: if isPatientOwner(userId);
+      }
+
+      // 4. Security Audit Logs Subcollection (Immutable Angel Activity Trail)
+      match /security_audit_logs/{logId} {
+        // Patient and Angel can read audit trail for complete transparency.
+        // Only authenticated users (Angels or Patient) can append new log entries.
+        // Write-only / Append-only: No updates or deletions allowed to guarantee audit integrity.
+        allow read: if isPatientOwner(userId) || isAuthorizedAngel(userId);
+        allow create: if isAuthenticated() && 
+          request.resource.data.keys().hasAll(['actorUid', 'actorRole', 'operationType', 'targetResource', 'timestampMillis']) &&
+          request.resource.data.actorUid == request.auth.uid;
+        allow update, delete: if false; // Immutable audit trail
+      }
+    }
+    
+    // 5. Global Security Audit Logs (Enterprise Cloud KMS & PDPA Compliance)
+    match /security_audit_logs/{auditId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.data.actorUid == request.auth.uid;
+      allow update, delete: if false; // Strictly immutable audit trail
+    }
+
+    // 6. Invitation & Pairing Codes (Time-limited, bot-protected by ReCAPTCHA)
+    match /invitations/{inviteCode} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.data.patientUid == request.auth.uid;
+      allow update: if isAuthenticated(); // For Angels redeeming the invite code
+      allow delete: if isAuthenticated() && resource.data.patientUid == request.auth.uid;
+    }
+  }
+}

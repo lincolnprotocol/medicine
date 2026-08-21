@@ -1,0 +1,7 @@
+{
+  "name": "Haven",
+  "description": "A calm, human-centered medicine tracker and family care circle with prescription bottle recognition, age-adaptive comfort, and gentle recovery support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
